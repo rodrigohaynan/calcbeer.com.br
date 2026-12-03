@@ -1,6 +1,6 @@
 // Calc Beer — service worker: deixa o site disponível sem internet.
 // Ao alterar qualquer arquivo listado, aumente a versão.
-const CACHE = 'calcbeer-v2.0.0';
+const CACHE = 'calcbeer-v2.1.0';
 const ASSETS = [
   './',
   'index.html',

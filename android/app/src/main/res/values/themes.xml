@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ambar">#FF9F21</color>
+    <color name="espuma">#FFFFFF</color>
+    <style name="Theme.CalcBeer" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/espuma</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/espuma</item>
+        <item name="android:windowBackground">@color/espuma</item>
+        <item name="android:colorAccent">@color/ambar</item>
+    </style>
+</resources>

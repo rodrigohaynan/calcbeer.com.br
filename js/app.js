@@ -296,6 +296,10 @@ function packageText(r) {
 
 async function share(ranking, status) {
   const text = shareText(ranking);
+  if (window.CalcBeerAndroid?.share) { // dentro do app Android
+    window.CalcBeerAndroid.share(text);
+    return;
+  }
   if (navigator.share) {
     try { await navigator.share({ text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
   }
@@ -343,9 +347,43 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+/* ---------- Aviso do app para Android ---------- */
+
+const IN_APP = /CalcBeerApp/.test(navigator.userAgent);
+const BANNER_KEY = 'calcbeer:app-banner-fechado';
+const BANNER_PAUSE_DAYS = 30;
+
+function setupAppBanner() {
+  const banner = $('#appBanner');
+  if (IN_APP) { $$('.app-only-hide').forEach((a) => a.remove()); return; }
+
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const standalone = matchMedia('(display-mode: standalone)').matches;
+  let closedAt = 0;
+  try { closedAt = Number(localStorage.getItem(BANNER_KEY)) || 0; } catch { /* sem armazenamento */ }
+  const paused = Date.now() - closedAt < BANNER_PAUSE_DAYS * 864e5;
+  if (!isAndroid || standalone || paused) return;
+
+  banner.hidden = false;
+  $('#appBannerClose').addEventListener('click', () => {
+    banner.hidden = true;
+    try { localStorage.setItem(BANNER_KEY, String(Date.now())); } catch { /* ok */ }
+  });
+  $('#appBannerLink').addEventListener('click', () => {
+    const text = $('#appBannerText');
+    text.replaceChildren(
+      el('strong', {}, 'Baixando o app'),
+      el('span', {}, 'Abra o calcbeer.apk ao terminar e, se pedir, permita instalar.'),
+    );
+    try { localStorage.setItem(BANNER_KEY, String(Date.now())); } catch { /* ok */ }
+  });
+}
+
+setupAppBanner();
 $('#year').textContent = new Date().getFullYear();
 renderEntries();
 
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+const offlineCopyInApp = location.hostname === 'appassets.androidplatform.net';
+if ('serviceWorker' in navigator && !offlineCopyInApp && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
