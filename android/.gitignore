@@ -1,0 +1,8 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.keystore
+*.jks
+# Cópia do site gerada no build (ver .github/workflows/android.yml)
+app/src/main/assets/www/

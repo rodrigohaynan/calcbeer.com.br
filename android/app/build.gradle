@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Versão: o GitHub Actions passa VERSION_CODE (número da execução).
+def versionCodeEnv = (System.getenv('VERSION_CODE') ?: '1').toInteger()
+def keystorePath = System.getenv('ANDROID_KEYSTORE_PATH')
+
+android {
+    namespace 'br.com.calcbeer.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'br.com.calcbeer.app'
+        minSdk 24
+        targetSdk 34  // 35 obrigaria o modo "edge-to-edge" no Android 15
+        versionCode versionCodeEnv
+        versionName "2.0.${versionCodeEnv}"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS') ?: 'calcbeer'
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD') ?: System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePath) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

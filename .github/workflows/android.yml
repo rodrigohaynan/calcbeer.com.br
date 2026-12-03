@@ -1,0 +1,103 @@
+# Gera o APK do Calc Beer e publica em Releases.
+# Link fixo para o site: https://github.com/rodrigohaynan/calcbeer.com.br/releases/latest/download/calcbeer.apk
+#
+# Segredos necessários (Settings > Secrets and variables > Actions):
+#   ANDROID_KEYSTORE_BASE64   arquivo .jks em base64
+#   ANDROID_KEYSTORE_PASSWORD senha do keystore (e da chave)
+# Sem eles, pull requests ainda compilam (com chave temporária) para conferir o build.
+
+name: App Android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'index.html'
+      - 'privacidade.html'
+      - 'css/**'
+      - 'js/**'
+      - 'assets/**'
+      - 'fonts/**'
+      - '.github/workflows/android.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Copiar o site para dentro do app (uso sem internet)
+        run: |
+          WWW=android/app/src/main/assets/www
+          rm -rf "$WWW" && mkdir -p "$WWW"
+          cp -r index.html privacidade.html manifest.webmanifest favicon.ico css js assets fonts "$WWW"/
+          rm -f "$WWW/assets/og-image.png"
+
+      - name: Preparar chave de assinatura
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          KS="$RUNNER_TEMP/calcbeer.jks"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$KS"
+            echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "SIGNED=official" >> "$GITHUB_ENV"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            keytool -genkeypair -keystore "$KS" -storepass temp1234 -keypass temp1234 \
+              -alias calcbeer -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Teste" -noprompt
+            echo "ANDROID_KEYSTORE_PASSWORD=temp1234" >> "$GITHUB_ENV"
+            echo "SIGNED=temporary" >> "$GITHUB_ENV"
+          else
+            echo "::error::Configure os segredos ANDROID_KEYSTORE_BASE64 e ANDROID_KEYSTORE_PASSWORD para publicar o APK."
+            exit 1
+          fi
+          echo "ANDROID_KEYSTORE_PATH=$KS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=calcbeer" >> "$GITHUB_ENV"
+
+      - name: Compilar APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Renomear
+        run: cp android/app/build/outputs/apk/release/app-release.apk calcbeer.apk && ls -la calcbeer.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calcbeer-apk
+          path: calcbeer.apk
+
+      - name: Publicar em Releases
+        if: github.event_name != 'pull_request' && env.SIGNED == 'official'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-v2.0.${VERSION_CODE}"
+          gh release create "$TAG" calcbeer.apk \
+            --title "Calc Beer para Android 2.0.${VERSION_CODE}" \
+            --notes "Baixe o arquivo calcbeer.apk e abra no celular Android. Se o Android pedir, permita instalar apps desta fonte." \
+            --latest

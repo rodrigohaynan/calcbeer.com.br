@@ -18,6 +18,16 @@ Um projeto [Cotidiana Soluções](https://github.com/rodrigohaynan).
 - Acessível: rótulos, foco visível, navegação por teclado, respeita "reduzir movimento"
 - Sem cookies, sem rastreadores, fontes hospedadas no próprio site
 
+## App para Android
+
+A pasta `android/` tem um app que abre o site (sempre atualizado) e usa uma cópia embutida quando não há internet.
+O workflow `.github/workflows/android.yml` compila o APK e publica em **Releases** a cada mudança na `main`.
+
+- Link fixo de download: https://github.com/rodrigohaynan/calcbeer.com.br/releases/latest/download/calcbeer.apk
+- O site mostra um aviso de download para quem acessa pelo Android (some dentro do app e por 30 dias depois de fechado).
+- Para publicar, o repositório precisa dos segredos `ANDROID_KEYSTORE_BASE64` e `ANDROID_KEYSTORE_PASSWORD`
+  (Settings → Secrets and variables → Actions). Guarde o keystore: sem ele não dá para lançar atualizações do app.
+
 ## Estrutura
 
 ```
@@ -31,6 +41,8 @@ manifest.webmanifest  instalação como app
 assets/               logo, ícones, imagem de compartilhamento
 fonts/                Archivo Black e DM Sans (licença OFL)
 tests/                testes do cálculo
+android/              app Android (WebView)
+.github/workflows/    geração automática do APK
 ```
 
 ## Rodar localmente
