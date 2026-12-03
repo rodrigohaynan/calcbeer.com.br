@@ -1,170 +1,60 @@
-<html><head><base href="https://calcbeer.com">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CalcBeer - Política de Privacidade</title>
-<style>
-:root {
-  --primary: #f28e1c;
-  --secondary: #ffd700;
-  --dark: #333;
-  --light: #fff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  line-height: 1.6;
-  color: var(--dark);
-  background: #fafafa;
-}
-
-.header {
-  background: linear-gradient(45deg, var(--primary), var(--secondary));
-  color: var(--light);
-  padding: 2rem;
-  text-align: center;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 2rem;
-  background: var(--light);
-  border-radius: 8px;
-  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-}
-
-h1 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-h2 {
-  color: var(--primary);
-  margin: 2rem 0 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--primary);
-}
-
-p, ul {
-  margin-bottom: 1rem;
-}
-
-ul {
-  padding-left: 2rem;
-}
-
-li {
-  margin-bottom: 0.5rem;
-}
-
-.footer {
-  text-align: center;
-  padding: 2rem;
-  background: var(--dark);
-  color: var(--light);
-}
-
-.last-update {
-  font-style: italic;
-  color: #666;
-  text-align: right;
-  margin-top: 2rem;
-}
-
-@media (max-width: 768px) {
-  .container {
-    margin: 1rem;
-    padding: 1rem;
-  }
-  
-  h1 {
-    font-size: 2rem;
-  }
-}
-</style>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Política de privacidade | Calc Beer</title>
+  <meta name="description" content="Como o Calc Beer trata seus dados: os cálculos ficam no seu aparelho e nada é enviado para servidores.">
+  <link rel="canonical" href="https://calcbeer.com.br/privacidade.html">
+  <meta name="theme-color" content="#FF9F21">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="top">
+    <div class="foam">
+      <a class="brand" href="./" aria-label="Calc Beer, voltar para a calculadora">
+        <img src="assets/logo.webp" alt="Calc Beer" width="453" height="213">
+      </a>
+    </div>
+    <svg class="foam-edge" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0h1200v14c-40 0-60 22-100 22s-62-26-104-26-58 20-98 20-66-24-108-24-54 18-96 18-70-22-112-22-56 26-98 26-60-20-102-20-62 16-104 16-58-24-100-24-60 22-100 22S40 14 0 14Z"/>
+    </svg>
+    <div class="beer">
+      <h1>Política de privacidade</h1>
+      <p class="lede">Resumo: o Calc Beer não pede cadastro e não envia o que você digita para lugar nenhum.</p>
+    </div>
+  </header>
 
-<header class="header">
-  <h1>Política de Privacidade</h1>
-  <p>CalcBeer - Sua calculadora de bebidas</p>
-</header>
+  <main class="doc">
+    <h2>O que acontece com o que você digita</h2>
+    <p>Nomes, tamanhos e preços das cervejas são calculados no próprio navegador. Nada disso é enviado para servidores do Calc Beer ou de terceiros.</p>
+    <p>Para você não perder a comparação ao fechar a página, esses dados ficam guardados no armazenamento local do navegador (localStorage), apenas no seu aparelho. Para apagar, use o botão “Limpar tudo” na calculadora ou limpe os dados do site nas configurações do navegador.</p>
 
-<div class="container">
-  <section>
-    <h2>1. Introdução</h2>
-    <p>A CalcBeer está comprometida em proteger sua privacidade. Esta Política de Privacidade descreve como coletamos, usamos e protegemos suas informações pessoais quando você utiliza nossa plataforma.</p>
-  </section>
+    <h2>Cookies e rastreamento</h2>
+    <p>O Calc Beer não usa cookies, ferramentas de análise, anúncios ou pixels de rastreamento. As fontes e imagens são servidas pelo próprio site.</p>
 
-  <section>
-    <h2>2. Informações Coletadas</h2>
-    <p>Coletamos as seguintes informações:</p>
-    <ul>
-      <li>Nome e endereço de email (quando fornecidos voluntariamente)</li>
-      <li>Dados de uso da aplicação</li>
-      <li>Informações do dispositivo e navegador</li>
-      <li>Cookies e dados de navegação</li>
-    </ul>
-  </section>
+    <h2>Funcionamento sem internet</h2>
+    <p>No primeiro acesso, o navegador guarda uma cópia dos arquivos do site (service worker) para que a calculadora funcione mesmo sem sinal. Essa cópia contém só os arquivos do site, nenhum dado seu.</p>
 
-  <section>
-    <h2>3. Uso das Informações</h2>
-    <p>Utilizamos suas informações para:</p>
-    <ul>
-      <li>Melhorar nossos serviços e funcionalidades</li>
-      <li>Personalizar sua experiência de usuário</li>
-      <li>Enviar atualizações e comunicações relevantes (mediante opt-in)</li>
-      <li>Análise e métricas de uso</li>
-    </ul>
-  </section>
+    <h2>Compartilhamento</h2>
+    <p>Quando você toca em “Compartilhar resultado”, o texto da comparação é entregue ao aplicativo que você escolher (WhatsApp, por exemplo). A partir daí, vale a política de privacidade desse aplicativo.</p>
 
-  <section>
-    <h2>4. Proteção de Dados</h2>
-    <p>Implementamos medidas de segurança técnicas e organizacionais para proteger suas informações contra acesso não autorizado, alteração, divulgação ou destruição não autorizada.</p>
-  </section>
+    <h2>Links externos</h2>
+    <p>O link para o Instagram leva a um serviço de terceiros, com política de privacidade própria.</p>
 
-  <section>
-    <h2>5. Compartilhamento de Dados</h2>
-    <p>Não vendemos, comercializamos ou transferimos suas informações pessoais para terceiros. Podemos compartilhar dados agregados e anônimos para fins estatísticos.</p>
-  </section>
+    <h2>Seus direitos (LGPD)</h2>
+    <p>Como o Calc Beer não coleta dados pessoais, não há dados seus armazenados por nós. Se tiver qualquer dúvida, fale com a gente pelo Instagram <a href="https://www.instagram.com/calcbeer" rel="noopener" target="_blank">@calcbeer</a>.</p>
 
-  <section>
-    <h2>6. Seus Direitos</h2>
-    <p>Você tem direito a:</p>
-    <ul>
-      <li>Acessar seus dados pessoais</li>
-      <li>Corrigir dados imprecisos</li>
-      <li>Solicitar a exclusão de seus dados</li>
-      <li>Retirar seu consentimento a qualquer momento</li>
-    </ul>
-  </section>
+    <p class="updated">Última atualização: dezembro de 2026.</p>
+    <a class="btn btn-share back" href="./">Voltar para a calculadora</a>
+  </main>
 
-  <section>
-    <h2>7. Cookies</h2>
-    <p>Utilizamos cookies para melhorar sua experiência de navegação. Você pode configurar seu navegador para recusar cookies, mas isso pode afetar algumas funcionalidades do site.</p>
-  </section>
-
-  <section>
-    <h2>8. Contato</h2>
-    <p>Para questões relacionadas à privacidade, entre em contato através do email: privacidade@calcbeer.com</p>
-  </section>
-
-  <div class="last-update">
-    Última atualização: Março de 2024
-  </div>
-</div>
-
-<footer class="footer">
-  <p>&copy; 2024 CalcBeer - Todos os direitos reservados</p>
-</footer>
-
-</body></html>
+  <footer class="site-footer">
+    <p class="legal">Beba com moderação. Venda de bebidas alcoólicas proibida para menores de 18 anos.</p>
+    <p class="copy">© 2026 Calc Beer</p>
+  </footer>
+</body>
+</html>

@@ -1,390 +1,162 @@
-<html><head><base href="https://calcbeer.com.br/" target="_blank">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calc Beer - Compare e Economize na Cerveja!</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calc Beer: qual cerveja sai mais barata? Compare o preço do litro</title>
+  <meta name="description" content="Compare lata, latão, long neck, garrafa e fardo pelo preço do litro e descubra qual cerveja compensa mais. Grátis, rápido e funciona sem internet.">
+  <link rel="canonical" href="https://calcbeer.com.br/">
+  <meta name="theme-color" content="#FF9F21">
 
-  * {
-    box-sizing: border-box;
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Calc Beer">
+  <meta property="og:title" content="Calc Beer: qual cerveja sai mais barata?">
+  <meta property="og:description" content="Compare o preço do litro entre lata, latão, garrafa e fardo em segundos.">
+  <meta property="og:url" content="https://calcbeer.com.br/">
+  <meta property="og:image" content="https://calcbeer.com.br/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preload" href="fonts/archivo-black.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calc Beer",
+    "url": "https://calcbeer.com.br/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Qualquer navegador",
+    "inLanguage": "pt-BR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+    "description": "Calculadora que compara cervejas pelo preço do litro."
   }
-
-  body {
-    font-family: 'Roboto', sans-serif;
-    background-color: #FFF3E0;
-    margin: 0;
-    padding: 0;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="3" fill="%23FFB300" opacity="0.3"/></svg>');
-  }
-
-  .frame {
-    display: none;
-    height: 100vh;
-    overflow-y: auto;
-    padding: 15px;
-  }
-
-  .frame.active {
-    display: block;
-  }
-
-  .container {
-    max-width: 100%;
-    margin: 0 auto;
-    background-color: #FFECB3;
-    padding: 15px;
-    border-radius: 15px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.1);
-    border: 2px solid #FFB300;
-  }
-
-  .logo {
-    display: block;
-    width: 270px;
-    height: auto;
-    margin: 0 auto 5px;
-  }
-
-  .beer-form {
-    margin-top: 10px;
-    margin-bottom: 20px;
-    background-color: #FFF8E1;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
-  }
-
-  .beer-input {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 15px;
-  }
-
-  .beer-input input {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 5px;
-    border: 1px solid #FFB300;
-    border-radius: 5px;
-    font-size: 16px;
-  }
-
-  .beer-input input:focus {
-    outline: none;
-    box-shadow: 0 0 5px #FFB300;
-  }
-
-  button {
-    background-color: #B45309;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    text-align: center;
-    text-decoration: none;
-    display: block;
-    width: 100%;
-    font-size: 18px;
-    margin: 10px auto;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    max-width: 300px;
-  }
-
-  button:hover {
-    background-color: #92400E;
-  }
-
-  #results {
-    margin-top: 20px;
-  }
-
-  .result-item {
-    background-color: #FFF8E1;
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    transition: transform 0.2s;
-  }
-
-  .result-item:hover {
-    transform: translateY(-3px);
-  }
-
-  .best-deal {
-    background-color: #FFB300;
-    color: #B45309;
-    font-weight: bold;
-  }
-
-  .best-deal::before {
-    content: "🍺 ";
-  }
-
-  .savings {
-    background-color: #FFF8E1;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 20px;
-    border: 2px dashed #FFB300;
-  }
-
-  .beer-icon {
-    font-size: 24px;
-    margin-bottom: 5px;
-  }
-
-  .nav-buttons {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-    gap: 10px;
-  }
-
-  .nav-button {
-    background-color: #FFB300;
-    color: #B45309;
-    border: none;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-    font-weight: bold;
-    max-width: 200px;
-  }
-
-  .nav-button:hover {
-    background-color: #FFA000;
-  }
-
-  .welcome-text {
-    text-align: center;
-    margin-bottom: 20px;
-  }
-
-  .start-button-container {
-    display: flex;
-    justify-content: center;
-  }
-
-  .compare-button-container {
-    display: flex;
-    justify-content: center;
-  }
-
-  .instagram-icon {
-    display: block;
-    width: 32px;
-    height: 32px;
-    margin: 20px auto 0;
-    transition: transform 0.3s ease;
-  }
-
-  .instagram-icon:hover {
-    transform: scale(1.1);
-  }
-
-  @media (min-width: 768px) {
-    .container {
-      max-width: 800px;
-      padding: 20px;
-    }
-
-    .beer-input {
-      flex-direction: row;
-      align-items: center;
-    }
-
-    .beer-input input {
-      margin-right: 10px;
-      margin-bottom: 0;
-    }
-
-    .beer-icon {
-      margin-right: 10px;
-      margin-bottom: 0;
-    }
-
-    button {
-      width: auto;
-      display: inline-block;
-    }
-  }
-
-  #resultsContent h2 {
-    text-align: center;
-  }
-
-  .add-beer-button-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 15px;
-  }
-
-  .add-beer-button {
-    background-color: #FFB300;
-    color: #B45309;
-    border: none;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-    font-weight: bold;
-  }
-
-  .add-beer-button:hover {
-    background-color: #FFA000;
-  }
-</style>
+  </script>
 </head>
 <body>
-  <div id="home" class="frame active">
-    <div class="container">
-      <img src="logo.png" alt="Calc Beer Logo" class="logo">
-      <p class="welcome-text">Bem-vindo! Compare preços de cervejas e economize.</p>
-      <div class="start-button-container">
-        <button onclick="showFrame('input')">Começar Comparação</button>
-      </div>
-      <a href="https://www.instagram.com/calcbeer" target="_blank">
-        <svg class="instagram-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#B45309">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
+  <a class="skip" href="#cervejas">Pular para a calculadora</a>
+
+  <header class="top">
+    <div class="foam">
+      <a class="brand" href="./" aria-label="Calc Beer, página inicial">
+        <img src="assets/logo.webp" alt="Calc Beer" width="453" height="213">
+      </a>
+      <a class="ig" href="https://www.instagram.com/calcbeer" rel="noopener" target="_blank" aria-label="Calc Beer no Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>
+        <span>@calcbeer</span>
       </a>
     </div>
-  </div>
+    <svg class="foam-edge" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0h1200v14c-40 0-60 22-100 22s-62-26-104-26-58 20-98 20-66-24-108-24-54 18-96 18-70-22-112-22-56 26-98 26-60-20-102-20-62 16-104 16-58-24-100-24-60 22-100 22S40 14 0 14Z"/>
+    </svg>
+    <div class="beer">
+      <h1>Qual cerveja sai mais barata?</h1>
+      <p class="lede">Informe o tamanho e o preço de cada opção. O Calc Beer mostra quanto custa o litro de cada uma e quanto você deixa de gastar.</p>
+    </div>
+  </header>
 
-  <div id="input" class="frame">
-    <div class="container">
-      <img src="logo.png" alt="Calc Beer Logo" class="logo">
-      <div class="beer-form">
-        <div id="beerInputs">
-          <div class="beer-input">
-            <span class="beer-icon">🍺</span>
-            <input type="text" id="beer1" placeholder="Nome da Cerveja 1">
-            <input type="number" id="volume1" placeholder="Volume (ml)">
-            <input type="number" id="price1" placeholder="Preço (R$)">
+  <main class="calc">
+    <section class="entries" id="cervejas" aria-labelledby="t-cervejas">
+      <h2 id="t-cervejas" class="sr-only">Cervejas para comparar</h2>
+      <ol id="entryList" class="entry-list"></ol>
+      <div class="entry-actions">
+        <button type="button" class="btn btn-add" id="addEntry">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+          Adicionar cerveja
+        </button>
+        <button type="button" class="btn btn-quiet" id="clearAll">Limpar tudo</button>
+      </div>
+    </section>
+
+    <section class="ranking" id="ranking" aria-labelledby="t-ranking">
+      <h2 id="t-ranking">Ranking do litro</h2>
+      <div id="rankingBody" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <aside class="peek" id="peek" hidden>
+    <a href="#ranking" class="peek-link">
+      <span class="peek-label">Mais barata agora</span>
+      <span class="peek-name" id="peekName"></span>
+      <span class="peek-price" id="peekPrice"></span>
+    </a>
+  </aside>
+
+  <footer class="site-footer">
+    <p>Os cálculos são feitos no seu aparelho. Depois do primeiro acesso, o Calc Beer funciona até sem internet, inclusive no corredor do mercado.</p>
+    <p class="legal">Beba com moderação. Venda de bebidas alcoólicas proibida para menores de 18 anos.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="privacidade.html">Política de privacidade</a>
+      <a href="https://www.instagram.com/calcbeer" rel="noopener" target="_blank">Instagram</a>
+    </nav>
+    <p class="copy">© <span id="year">2026</span> Calc Beer</p>
+  </footer>
+
+  <template id="entryTemplate">
+    <li class="entry">
+      <div class="entry-head">
+        <span class="entry-index" aria-hidden="true"></span>
+        <label class="name-field">
+          <span class="sr-only">Nome da cerveja</span>
+          <input type="text" name="name" maxlength="40" autocomplete="off" enterkeyhint="next">
+        </label>
+        <button type="button" class="icon-btn remove" aria-label="Remover">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>
+        </button>
+      </div>
+
+      <fieldset class="field volume">
+        <legend>Tamanho de cada unidade</legend>
+        <div class="chips" role="group">
+          <button type="button" class="chip" data-ml="269">269 ml<small>latinha</small></button>
+          <button type="button" class="chip" data-ml="350">350 ml<small>lata</small></button>
+          <button type="button" class="chip" data-ml="355">355 ml<small>long neck</small></button>
+          <button type="button" class="chip" data-ml="473">473 ml<small>latão</small></button>
+          <button type="button" class="chip" data-ml="600">600 ml<small>garrafa</small></button>
+          <button type="button" class="chip" data-ml="1000">1 litro<small>litrão</small></button>
+        </div>
+        <label class="inline-input">
+          <span class="sr-only">Volume em mililitros</span>
+          <input type="text" name="volume" inputmode="decimal" autocomplete="off" placeholder="Outro tamanho" enterkeyhint="next">
+          <span class="unit" aria-hidden="true">ml</span>
+        </label>
+      </fieldset>
+
+      <div class="row">
+        <label class="field price">
+          <span class="field-label">Preço</span>
+          <span class="inline-input">
+            <span class="unit prefix" aria-hidden="true">R$</span>
+            <input type="text" name="price" inputmode="decimal" autocomplete="off" placeholder="0,00" enterkeyhint="done">
+          </span>
+        </label>
+
+        <div class="field units">
+          <span class="field-label units-label">Unidades no preço</span>
+          <div class="stepper" role="group">
+            <button type="button" class="icon-btn step" data-step="-1" aria-label="Menos uma unidade">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v2H5z"/></svg>
+            </button>
+            <input type="text" name="units" inputmode="numeric" value="1" autocomplete="off">
+            <button type="button" class="icon-btn step" data-step="1" aria-label="Mais uma unidade">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+            </button>
           </div>
-          <div class="beer-input">
-            <span class="beer-icon">🍺</span>
-            <input type="text" id="beer2" placeholder="Nome da Cerveja 2">
-            <input type="number" id="volume2" placeholder="Volume (ml)">
-            <input type="number" id="price2" placeholder="Preço (R$)">
-          </div>
-        </div>
-        <div class="add-beer-button-container">
-          <button onclick="addBeerInput()" class="add-beer-button">Inserir +</button>
-        </div>
-        <div class="compare-button-container">
-          <button onclick="comparePrices()">Comparar Preços</button>
         </div>
       </div>
-      <div class="nav-buttons">
-        <button class="nav-button" onclick="showFrame('home')">Voltar</button>
-      </div>
-      <a href="https://www.instagram.com/calcbeer" target="_blank">
-        <svg class="instagram-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#B45309">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-      </a>
-    </div>
-  </div>
 
-  <div id="results" class="frame">
-    <div class="container">
-      <img src="logo.png" alt="Calc Beer Logo" class="logo">
-      <div id="resultsContent"></div>
-      <div class="nav-buttons">
-        <button class="nav-button" onclick="showFrame('input')">Nova Comparação</button>
-        <button class="nav-button" onclick="showFrame('home')">Início</button>
-      </div>
-      <a href="https://www.instagram.com/calcbeer" target="_blank">
-        <svg class="instagram-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#B45309">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-      </a>
-    </div>
-  </div>
+      <p class="entry-result" aria-live="polite"></p>
+    </li>
+  </template>
 
-  <script>
-    let beerCount = 2;
-
-    function showFrame(frameId) {
-      document.querySelectorAll('.frame').forEach(frame => frame.classList.remove('active'));
-      document.getElementById(frameId).classList.add('active');
-    }
-
-    function addBeerInput() {
-      beerCount++;
-      const newBeerInput = document.createElement('div');
-      newBeerInput.className = 'beer-input';
-      newBeerInput.innerHTML = `
-        <span class="beer-icon">🍺</span>
-        <input type="text" id="beer${beerCount}" placeholder="Nome da Cerveja ${beerCount}">
-        <input type="number" id="volume${beerCount}" placeholder="Volume (ml)">
-        <input type="number" id="price${beerCount}" placeholder="Preço (R$)">
-      `;
-      document.getElementById('beerInputs').appendChild(newBeerInput);
-    }
-
-    function comparePrices() {
-      const results = [];
-      for (let i = 1; i <= beerCount; i++) {
-        const name = document.getElementById(`beer${i}`).value;
-        const volume = parseFloat(document.getElementById(`volume${i}`).value);
-        const price = parseFloat(document.getElementById(`price${i}`).value);
-        
-        if (name && volume && price) {
-          const pricePerLiter = (price / volume) * 1000;
-          results.push({ name, pricePerLiter, volume, price });
-        }
-      }
-
-      results.sort((a, b) => a.pricePerLiter - b.pricePerLiter);
-
-      const resultsDiv = document.getElementById('resultsContent');
-      resultsDiv.innerHTML = '<h2 class="results-heading">🍻 Resultados da Comparação 🍻</h2>';
-
-      results.forEach((beer, index) => {
-        const resultItem = document.createElement('div');
-        resultItem.className = 'result-item';
-        if (index === 0) {
-          resultItem.classList.add('best-deal');
-        }
-        resultItem.innerHTML = `
-          <strong>${index === 0 ? 'Melhor custo-benefício: ' : ''}${beer.name}</strong><br>
-          Preço por litro: R$ ${beer.pricePerLiter.toFixed(2)}<br>
-          Volume: ${beer.volume} ml<br>
-          Preço: R$ ${beer.price.toFixed(2)}
-        `;
-        resultsDiv.appendChild(resultItem);
-      });
-
-      if (results.length > 0) {
-        const savings = document.createElement('div');
-        savings.className = 'savings';
-        savings.innerHTML = `<h3>💰 Economia Cervejeira 💰</h3>
-          <p>Se você optar pela cerveja mais econômica (${results[0].name}), 
-          sua economia em comparação com as outras opções será:</p>`;
-        
-        results.slice(1).forEach(beer => {
-          const savingsAmount = ((beer.pricePerLiter - results[0].pricePerLiter) * beer.volume / 1000).toFixed(2);
-          savings.innerHTML += `<p>🍺 R$ ${savingsAmount} por litro em comparação com ${beer.name}</p>`;
-        });
-
-        resultsDiv.appendChild(savings);
-      }
-
-      showFrame('results');
-    }
-  </script>
-</body></html>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
